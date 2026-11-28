@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc-13, gcc-14]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make CC=${{ matrix.cc }}
+
+      - name: Small simulation
+        run: CC=${{ matrix.cc }} sh tests/smoke.sh
+
+      - name: Lab exercises
+        working-directory: exercises
+        env:
+          CC: ${{ matrix.cc }}
+        run: |
+          for d in 0 1 3 4 5 6 7; do $CC -o /tmp/exercise-$d $d/main.c; done
+          $CC -o /tmp/exercise-2 2/main.c
+          $CC -o /tmp/exercise-2-child 2/figlio.c
+          make -C 8
+          make -C 9

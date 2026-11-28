@@ -15,11 +15,11 @@ void genValidPosition(struct s_map map, int *x, int *y){
 int hasNeighbors(struct s_cell map[SO_WIDTH][SO_HEIGTH], int x, int y){
     int res = 0;
     
-    if(x-1 >= 0 && y+1 < SO_WIDTH){
+    if(x-1 >= 0 && y+1 < SO_HEIGTH){
         if(map[x-1][y+1].capacity == -1)
             return 1;
     }
-    if(y+1 < SO_WIDTH){
+    if(y+1 < SO_HEIGTH){
         if(map[x][y+1].capacity == -1)
             return 1;
     }
@@ -160,7 +160,7 @@ struct s_cell nextCell(struct s_map map, int curr_x, int curr_y, int dest_x, int
     } else {
         while(success == 0){
             if(success == 0 && rand()%2 == 0 && (dest_x - curr_x) > 0 || (dest_x - curr_x) < 0){ /*muovo la x*/
-                if(curr_x + 1 < SO_HEIGTH && (dest_x - curr_x) > 0 && map.cells[curr_x + 1][curr_y].capacity != -1){ /*devo andare a destra e non c'è un palazzo*/
+                if(curr_x + 1 < SO_WIDTH && (dest_x - curr_x) > 0 && map.cells[curr_x + 1][curr_y].capacity != -1){ /*devo andare a destra e non c'è un palazzo*/
                     success = 1;
                     curr_x++;
                 } else if(curr_x - 1 >= 0 && (dest_x - curr_x) < 0 && map.cells[curr_x - 1][curr_y].capacity != -1){ /*devo andare a sinistra e non c'è un palazzo*/
@@ -171,12 +171,12 @@ struct s_cell nextCell(struct s_map map, int curr_x, int curr_y, int dest_x, int
                         if(curr_y - 1 >= 0 && map.cells[curr_x][curr_y - 1].capacity != -1){ 
                             success = 1;
                             curr_y--;
-                        }else if(curr_y + 1 < SO_WIDTH && map.cells[curr_x][curr_y + 1].capacity != -1){
+                        }else if(curr_y + 1 < SO_HEIGTH && map.cells[curr_x][curr_y + 1].capacity != -1){
                             success = 1;
                             curr_y++;
                         }
                     } else{
-                        if(curr_y + 1 < SO_WIDTH && map.cells[curr_x][curr_y + 1].capacity != -1){
+                        if(curr_y + 1 < SO_HEIGTH && map.cells[curr_x][curr_y + 1].capacity != -1){
                             success = 1;
                             curr_y++;
                         }else if(curr_y - 1 >= 0 && map.cells[curr_x][curr_y - 1].capacity != -1){
@@ -186,7 +186,7 @@ struct s_cell nextCell(struct s_map map, int curr_x, int curr_y, int dest_x, int
                     }
                 }
             }else if(success == 0 && (dest_y - curr_y) > 0 || (dest_y - curr_y) < 0){ /*muovo la y*/
-                if(curr_y + 1 < SO_WIDTH && (dest_y - curr_y) > 0 && map.cells[curr_x][curr_y + 1].capacity != -1){ /*devo andare giù se non c'è un palazzo*/
+                if(curr_y + 1 < SO_HEIGTH && (dest_y - curr_y) > 0 && map.cells[curr_x][curr_y + 1].capacity != -1){ /*devo andare giù se non c'è un palazzo*/
                     success = 1;
                     curr_y++;
                 } else if(curr_y - 1 >= 0 && (dest_y - curr_y) < 0 && map.cells[curr_x][curr_y - 1].capacity != -1){ /*devo andare su se non c'è un palazzo*/
@@ -197,12 +197,12 @@ struct s_cell nextCell(struct s_map map, int curr_x, int curr_y, int dest_x, int
                         if(curr_x - 1 >= 0 && map.cells[curr_x - 1][curr_y].capacity != -1){
                             success = 1;
                             curr_x--;
-                        } else if(curr_x + 1 < SO_HEIGTH && map.cells[curr_x + 1][curr_y].capacity != -1){
+                        } else if(curr_x + 1 < SO_WIDTH && map.cells[curr_x + 1][curr_y].capacity != -1){
                             success = 1;
                             curr_x++;
                         }
                     }else{
-                        if(curr_x + 1 < SO_HEIGTH && map.cells[curr_x + 1][curr_y].capacity != -1){
+                        if(curr_x + 1 < SO_WIDTH && map.cells[curr_x + 1][curr_y].capacity != -1){
                             success = 1;
                             curr_x++;
                         }else if(curr_x - 1 >= 0 && map.cells[curr_x - 1][curr_y].capacity != -1){

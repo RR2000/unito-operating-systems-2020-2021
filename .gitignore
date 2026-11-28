@@ -1,0 +1,7 @@
+*.o
+a.out
+*.out
+*.gch
+TaxicabGame
+exercises/8/Program
+exercises/9/Semaphores

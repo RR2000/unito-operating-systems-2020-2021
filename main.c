@@ -83,6 +83,9 @@ int main(int argv, char *args[]){
         
         printf("Inserire tempo durata simulazione in sec: ");
         scanf("%d", &SO_DURATION);
+        
+        printf("Inserire quantita' celle piu' attraversate da mostrare: ");
+        scanf("%d", &SO_TOP_CELLS);
     }else if(risposta == 1){
         do{
         printf("Quale preset vuoi utilizzare?\nSI DEVE COMUNQUE MODIFICARE LA DIMENSIONE DELLA MAPPA PRIMA DELLA COMPILAZIONE\n0)Dense\n1)Large\nRisposta: ");
